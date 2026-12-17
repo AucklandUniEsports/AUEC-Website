@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ReactNode } from "react";
+import FadeIn from "./FadeIn";
 
 interface PageHeroProps {
     title: ReactNode;
@@ -27,13 +28,17 @@ export default function PageHero({
                 className="-z-10 object-cover object-center"
             />
             <div className="flex flex-col gap-4">
-                <h1 className="animate-fade-up motion-reduce:animate-none origin-bottom scale-y-80 font-syne text-[clamp(24px,calc((100vw-64px)/9.6),48px)] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl leading-[0.95] font-bold tracking-normal text-white uppercase">
-                    {title}
-                </h1>
+                <FadeIn>
+                    <h1 className="origin-bottom scale-y-80 font-syne text-[clamp(24px,calc((100vw-64px)/9.6),48px)] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl leading-[0.95] font-bold tracking-normal text-white uppercase">
+                        {title}
+                    </h1>
+                </FadeIn>
                 {subtitle && (
-                    <p className="animate-fade-up [animation-delay:0.15s] motion-reduce:animate-none max-w-[50vw] font-syne text-[clamp(16px,1.3vw,26px)] leading-[1.2] font-normal tracking-normal text-white max-[950px]:max-w-full">
-                        {subtitle}
-                    </p>
+                    <FadeIn delay={0.2}>
+                        <p className="max-w-[50vw] font-syne text-[clamp(16px,1.3vw,26px)] leading-[1.2] font-normal tracking-normal text-white max-[950px]:max-w-full">
+                            {subtitle}
+                        </p>
+                    </FadeIn>
                 )}
             </div>
             {children}

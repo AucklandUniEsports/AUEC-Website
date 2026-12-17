@@ -1,3 +1,8 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import StandardButton from "../../_components/StandardButton";
+
 export function SlantedTabs<T extends string | number>({
     options,
     value,
@@ -6,6 +11,7 @@ export function SlantedTabs<T extends string | number>({
     ariaLabel,
     align = "center",
     size = "default",
+    stagger = true,
 }: {
     options: T[];
     value: T;
@@ -14,7 +20,10 @@ export function SlantedTabs<T extends string | number>({
     ariaLabel?: string;
     align?: "center" | "start";
     size?: "default" | "small";
+    stagger?: boolean;
 }) {
+    const reduceMotion = useReducedMotion();
+
     return (
         <div
             role="group"
@@ -22,26 +31,32 @@ export function SlantedTabs<T extends string | number>({
             aria-label={ariaLabel}
             className={`flex flex-wrap gap-3 ${align === "center" ? "justify-center" : "justify-start"}`}
         >
-            {options.map((option) => {
+            {options.map((option, i) => {
                 const isSelected = option === value;
                 return (
-                    <button
+                    <motion.div
                         key={option}
-                        type="button"
-                        onClick={() => onChange(option)}
-                        aria-pressed={isSelected}
-                        className={`-skew-x-12 ${size === "small" ? "px-5 md:px-7" : "px-8 md:px-12"} py-1 md:py-2 cursor-pointer transition-colors duration-300 ${
-                            isSelected
-                                ? "bg-neon-green text-black"
-                                : "bg-[#272727] text-white hover:bg-[#333333]"
-                        }`}
+                        initial={
+                            reduceMotion || !stagger
+                                ? false
+                                : { opacity: 0, y: 16 }
+                        }
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{
+                            duration: 0.6,
+                            delay: i * 0.1,
+                            ease: "easeOut",
+                        }}
                     >
-                        <span
-                            className={`block skew-x-12 font-syne uppercase ${size === "small" ? "text-sm md:text-base tracking-[0.1em]" : "text-base md:text-lg tracking-[0.15em]"}`}
-                        >
-                            {option}
-                        </span>
-                    </button>
+                        <StandardButton
+                            title={option}
+                            color={isSelected ? "lime" : "dark"}
+                            size={size}
+                            onClick={() => onChange(option)}
+                            pressed={isSelected}
+                        />
+                    </motion.div>
                 );
             })}
         </div>

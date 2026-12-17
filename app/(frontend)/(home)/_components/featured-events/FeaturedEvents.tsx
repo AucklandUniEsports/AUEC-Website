@@ -4,6 +4,7 @@ import { EventService } from "@/lib/service/EventService";
 import EventCard from "../../../events/_components/EventCard";
 import StandardButton from "../../../_components/StandardButton";
 import { EventListSkeleton } from "../../../_components/skeletons/EventCardSkeleton";
+import FadeIn from "../../../_components/FadeIn";
 
 async function FeaturedEventList() {
     await connection();
@@ -23,7 +24,11 @@ async function FeaturedEventList() {
     return (
         <div className="events-wrapper">
             {events.length ? (
-                events.map((event) => <EventCard event={event} key={event.id} />)
+                events.map((event, index) => (
+                    <FadeIn key={event.id} delay={(index % 3) * 0.16}>
+                        <EventCard event={event} />
+                    </FadeIn>
+                ))
             ) : (
                 <p className="placeholder-text">
                     No featured events for now. Stay tuned!
@@ -36,7 +41,7 @@ async function FeaturedEventList() {
 export default function FeaturedEvents() {
     return (
         <section className="home-b">
-            <div className="home-b-top">
+            <div className="home-b-top flex-wrap gap-x-4 gap-y-3">
                 <h2 className="section-title">Featured Events</h2>
                 <StandardButton
                     title="Explore Events."
