@@ -49,6 +49,9 @@ export default function FeatureScroll() {
                 }
             }),
         );
+        // Hidden pages stay mounted; stop playback when leaving.
+        const all = [...desktopVideos.current, ...mobileVideos.current];
+        return () => all.forEach((video) => video?.pause());
     }, [active]);
 
     return (
@@ -73,7 +76,8 @@ export default function FeatureScroll() {
                                 onTimeUpdate={(e) =>
                                     keepInSlice(e.currentTarget, feature.video)
                                 }
-                                preload="metadata"
+                                poster={feature.video.poster}
+                                preload="none"
                                 muted
                                 loop
                                 playsInline
@@ -108,7 +112,8 @@ export default function FeatureScroll() {
                         onTimeUpdate={(e) =>
                             keepInSlice(e.currentTarget, feature.video)
                         }
-                        preload="metadata"
+                        poster={feature.video.poster}
+                        preload="none"
                         muted
                         loop
                         playsInline

@@ -1,11 +1,39 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { EventService } from "@/lib/service/EventService";
 import EventCard from "../../../events/_components/EventCard";
 import StandardButton from "../../../_components/StandardButton";
+import { EventListSkeleton } from "../../../_components/skeletons/EventCardSkeleton";
 
-interface FeaturedEventsProps {
-    events: any[];
+async function FeaturedEventList() {
+    await connection();
+
+    let events;
+    try {
+        events = await EventService.getFeaturedEvents(3);
+    } catch (error) {
+        console.error(error);
+        return (
+            <p className="placeholder-text text-white/60">
+                Couldn&apos;t load events right now. Please try again shortly.
+            </p>
+        );
+    }
+
+    return (
+        <div className="events-wrapper">
+            {events.length ? (
+                events.map((event) => <EventCard event={event} key={event.id} />)
+            ) : (
+                <p className="placeholder-text">
+                    No featured events for now. Stay tuned!
+                </p>
+            )}
+        </div>
+    );
 }
 
-export default function FeaturedEvents({ events }: FeaturedEventsProps) {
+export default function FeaturedEvents() {
     return (
         <section className="home-b">
             <div className="home-b-top">
@@ -16,17 +44,9 @@ export default function FeaturedEvents({ events }: FeaturedEventsProps) {
                     link="/events"
                 />
             </div>
-            <div className="events-wrapper">
-                {events.length ? (
-                    events.map((event, index) => (
-                        <EventCard event={event} key={index} />
-                    ))
-                ) : (
-                    <p className="placeholder-text">
-                        No featured events for now. Stay tuned!
-                    </p>
-                )}
-            </div>
+            <Suspense fallback={<EventListSkeleton count={3} />}>
+                <FeaturedEventList />
+            </Suspense>
         </section>
     );
 }

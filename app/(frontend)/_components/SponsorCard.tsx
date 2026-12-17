@@ -1,3 +1,5 @@
+import SkeletonImage from "./skeletons/SkeletonImage";
+
 type SponsorCardProps = {
     link: string;
     img: string;
@@ -10,10 +12,13 @@ export default function SponsorCard({ link, img }: SponsorCardProps) {
             href={link}
             target="_blank"
         >
-            <img
-                className="sponsor-icon"
+            <SkeletonImage
+                className="sponsor-icon h-auto"
                 src={`${process.env.NEXT_PUBLIC_SUPABASE_OBJECT_STORAGE_URL}${img}`}
                 alt="Company Logo"
+                width={360}
+                height={360}
+                sizes="180px"
             />
         </a>
     );

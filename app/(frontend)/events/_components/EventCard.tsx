@@ -1,6 +1,7 @@
 "use client";
 
 import CategoryTag from "../../_components/CategoryTag";
+import SkeletonImage from "../../_components/skeletons/SkeletonImage";
 import { useState } from "react";
 
 interface EventCardProps {
@@ -98,13 +99,16 @@ export default function EventCard({ event }: EventCardProps) {
                     {getEventDateText(daysUntil)}
                 </p>
             </div>
-            <img
-                className="event-card-thumbnail"
+            <SkeletonImage
+                className="event-card-thumbnail h-auto"
                 src={
                     "https://hizvklozfaxggijszcab.supabase.co/storage/v1/object/public/event_thumbnails/" +
                     event.thumbnailPath
                 }
                 alt=""
+                width={1280}
+                height={720}
+                sizes="(max-width: 950px) 100vw, (max-width: 1400px) 50vw, 33vw"
             />
             <p className="event-card-info">
                 {displayDate} | <span>Esports Arena</span>

@@ -6,16 +6,38 @@ import FormField from "./FormField";
 import CategoryField from "./CategoryField";
 import StandardButton from "../../_components/StandardButton";
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sent" | "error";
+
+// Puts submitted values back after a failed send, without overwriting anything
+// the visitor has started typing in the meantime.
+function restoreFields(form: HTMLFormElement, values: Record<string, string>) {
+    for (const [name, value] of Object.entries(values)) {
+        const field = form.elements.namedItem(name);
+        if (!field || !value) continue;
+        if (field instanceof RadioNodeList) {
+            if (!field.value) field.value = value;
+        } else if (
+            field instanceof HTMLInputElement ||
+            field instanceof HTMLTextAreaElement
+        ) {
+            if (!field.value) field.value = value;
+        }
+    }
+}
+
+const SEND_TIMEOUT_MS = 20_000;
 
 export default function ContactForm() {
     const [status, setStatus] = useState<Status>("idle");
     const [statusMessage, setStatusMessage] = useState<string>("");
     const [turnstileToken, setTurnstileToken] = useState<string>("");
+    const [pending, setPending] = useState(false);
+    const inFlight = useRef(false);
     const turnstileRef = useRef<TurnstileInstance>(undefined);
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        if (inFlight.current) return;
         const form = e.currentTarget;
 
         if (!turnstileToken) {
@@ -24,34 +46,40 @@ export default function ContactForm() {
             return;
         }
 
-        setStatus("sending");
-        setStatusMessage("");
-        const formData = new FormData(form);
-        const payload = {
-            ...Object.fromEntries(formData.entries()),
-            turnstileToken,
-        };
+        const values = Object.fromEntries(
+            [...new FormData(form).entries()].filter(
+                (entry): entry is [string, string] =>
+                    typeof entry[1] === "string",
+            ),
+        );
+        const payload = { ...values, turnstileToken };
+
+        // Optimistic: report success and clear the form straight away,
+        // then roll back below if the send fails.
+        inFlight.current = true;
+        setPending(true);
+        setStatus("sent");
+        setStatusMessage("Message sent! We'll get back to you soon.");
+        form.reset();
 
         try {
             const response = await fetch("/api/send", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(payload),
+                signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
             });
-
-            if (response.ok) {
-                setStatus("sent");
-                setStatusMessage("Message sent! We'll get back to you soon.");
-                form.reset();
-            } else {
-                setStatus("error");
-                setStatusMessage("Failed to send message. Please try again.");
-            }
+            if (!response.ok) throw new Error(`Send failed: ${response.status}`);
         } catch (error) {
             console.error(error);
+            restoreFields(form, values);
             setStatus("error");
-            setStatusMessage("An error occurred. Please try again later.");
+            setStatusMessage(
+                "Message couldn't be sent, so we've kept what you wrote. Please try again.",
+            );
         } finally {
+            inFlight.current = false;
+            setPending(false);
             setTurnstileToken("");
             turnstileRef.current?.reset();
         }
@@ -108,12 +136,10 @@ export default function ContactForm() {
                     />
 
                     <StandardButton
-                        title={
-                            status === "sending" ? "Sending..." : "Send Message."
-                        }
+                        title="Send Message."
                         color="lime"
                         type="submit"
-                        disabled={status === "sending"}
+                        disabled={pending}
                         className="ml-auto w-full! disabled:cursor-not-allowed! disabled:opacity-50 sm:w-fit!"
                     />
                 </div>

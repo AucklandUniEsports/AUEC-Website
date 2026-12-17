@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "../../_components/skeletons/SkeletonImage";
 import type { Exec } from "../_data/team";
 
 export function RosterCard({

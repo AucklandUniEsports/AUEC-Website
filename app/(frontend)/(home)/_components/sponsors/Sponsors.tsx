@@ -1,14 +1,9 @@
-import SponsorCard from "../../../_components/SponsorCard";
+import { Suspense } from "react";
+import SponsorList from "../../../_components/SponsorList";
 import StandardButton from "../../../_components/StandardButton";
+import { SponsorListSkeleton } from "../../../_components/skeletons/SponsorCardSkeleton";
 
-interface Sponsor {
-    id: number;
-    name: string;
-    link: string;
-    thumbnailPath: string;
-}
-
-export default function SponsorsSection({ sponsors }: { sponsors: Sponsor[] }) {
+export default function SponsorsSection() {
     return (
         <section className="home-b pb-24! md:pb-32!">
             <div className="home-b-top">
@@ -19,15 +14,9 @@ export default function SponsorsSection({ sponsors }: { sponsors: Sponsor[] }) {
                     link="/sponsors"
                 />
             </div>
-            <div className="sponsor-wrapper">
-                {sponsors.map((sponsor) => (
-                    <SponsorCard
-                        link={sponsor.link}
-                        img={sponsor.thumbnailPath}
-                        key={sponsor.id}
-                    />
-                ))}
-            </div>
+            <Suspense fallback={<SponsorListSkeleton />}>
+                <SponsorList />
+            </Suspense>
         </section>
     );
 }

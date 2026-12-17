@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "../../_components/skeletons/SkeletonImage";
 import { MemberList } from "./MemberList";
 import type { Department } from "../_data/team";
 

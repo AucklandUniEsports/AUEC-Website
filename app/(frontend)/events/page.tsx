@@ -1,16 +1,12 @@
+import { Suspense } from "react";
 import PageHero from "../_components/PageHero";
-import EventClient from "./_components/EventClient";
+import EventsList from "./_components/EventsList";
+import {
+    EventListSkeleton,
+    EventSearchSkeleton,
+} from "../_components/skeletons/EventCardSkeleton";
 
-export default async function Events() {
-    const response = await fetch(
-        `${process.env.NEXT_PUBLIC_BASE_URL}/api/events`,
-        {
-            cache: "no-store",
-        },
-    );
-    const json = await response.json();
-    const events = json.data;
-
+export default function Events() {
     return (
         <>
             <PageHero
@@ -22,7 +18,16 @@ export default async function Events() {
                 <div className="home-b-top">
                     <h2 className="section-title">Explore Events</h2>
                 </div>
-                <EventClient events={events} />
+                <Suspense
+                    fallback={
+                        <>
+                            <EventSearchSkeleton />
+                            <EventListSkeleton count={6} />
+                        </>
+                    }
+                >
+                    <EventsList />
+                </Suspense>
             </section>
         </>
     );
