@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "../../_components/skeletons/SkeletonImage";
 import { motion, useReducedMotion } from "framer-motion";
 import type { Exec } from "../_data/team";
 

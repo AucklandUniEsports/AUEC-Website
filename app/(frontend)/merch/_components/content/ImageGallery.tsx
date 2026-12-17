@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "../../../_components/skeletons/SkeletonImage";
 
 interface ImageGalleryProps {
     images: string[];

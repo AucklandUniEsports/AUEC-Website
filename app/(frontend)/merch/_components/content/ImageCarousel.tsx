@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import Image from "../../../_components/skeletons/SkeletonImage";
 import { useRef } from "react";
 import CarouselDot from "./CarouselDot";
 

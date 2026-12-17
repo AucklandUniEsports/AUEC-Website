@@ -1,5 +1,6 @@
 "use client";
 
+import SkeletonImage from "../../_components/skeletons/SkeletonImage";
 import { useState } from "react";
 
 interface EventCardProps {
@@ -96,13 +97,16 @@ export default function EventCard({ event }: EventCardProps) {
         >
             <div className="flex h-full flex-col bg-[#272727]">
                 <div className="relative aspect-video overflow-hidden bg-black">
-                    <img
+                    <SkeletonImage
                         className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
                         src={
                             "https://hizvklozfaxggijszcab.supabase.co/storage/v1/object/public/event_thumbnails/" +
                             event.thumbnailPath
                         }
                         alt=""
+                        width={1280}
+                        height={720}
+                        sizes="(max-width: 950px) 100vw, (max-width: 1400px) 50vw, 33vw"
                     />
                     <span
                         className={`absolute top-3 left-3 -skew-x-12 px-2.5 py-1 ${badgeColor}`}

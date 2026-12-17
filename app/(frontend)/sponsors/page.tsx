@@ -1,24 +1,13 @@
+import { Suspense } from "react";
 import PageHero from "../_components/PageHero";
 import FadeIn from "../_components/FadeIn";
 import PhotoSlider from "../_components/PhotoSlider";
-import SponsorCard from "../_components/SponsorCard";
+import SponsorList from "../_components/SponsorList";
 import StandardButton from "../_components/StandardButton";
+import { SponsorListSkeleton } from "../_components/skeletons/SponsorCardSkeleton";
 import { eventPhotos } from "./photos";
 
-interface Sponsor {
-    id: number;
-    name: string;
-    link: string;
-    thumbnailPath: string;
-}
-
-export default async function Sponsors() {
-    const sponsorsRes = await fetch(
-        `${process.env.NEXT_PUBLIC_BASE_URL}/api/sponsor`,
-        { cache: "no-store" },
-    );
-    const sponsors: Sponsor[] = (await sponsorsRes.json()).data ?? [];
-
+export default function Sponsors() {
     return (
         <div className="flex flex-col gap-24 pb-24 max-[950px]:gap-16 max-[950px]:pb-16">
             <PageHero
@@ -69,15 +58,12 @@ export default async function Sponsors() {
                     </h2>
                 </FadeIn>
 
-                <div className="grid w-full grid-cols-2 gap-2.5 md:gap-4 min-[950px]:grid-cols-3">
-                    {sponsors.map((sponsor, index) => (
-                        <FadeIn key={sponsor.id} delay={(index % 3) * 0.14}>
-                            <SponsorCard
-                                link={sponsor.link}
-                                img={sponsor.thumbnailPath}
-                            />
+                <div className="w-full">
+                    <Suspense fallback={<SponsorListSkeleton />}>
+                        <FadeIn>
+                            <SponsorList />
                         </FadeIn>
-                    ))}
+                    </Suspense>
                 </div>
             </section>
         </div>

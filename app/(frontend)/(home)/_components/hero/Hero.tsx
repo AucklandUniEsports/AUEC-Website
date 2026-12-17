@@ -1,10 +1,19 @@
+import Image from "next/image";
 import StandardButton from "../../../_components/StandardButton";
 import FadeIn from "../../../_components/FadeIn";
 import Watermark from "./Watermark";
 
 export default function HeroSection() {
     return (
-        <section className="relative flex h-[calc(100svh-100px)] min-h-150 flex-col justify-end overflow-hidden bg-[url('/hero-background.webp')] bg-cover bg-center px-16 pt-40 pb-16 max-[950px]:px-8 max-[700px]:min-h-120 max-[700px]:px-6 max-[700px]:pb-10">
+        <section className="relative isolate flex h-[calc(100svh-100px)] min-h-150 flex-col justify-end overflow-hidden px-16 pt-40 pb-16 max-[950px]:px-8 max-[700px]:min-h-120 max-[700px]:px-6 max-[700px]:pb-10">
+            <Image
+                src="/hero-background.webp"
+                alt=""
+                fill
+                preload
+                sizes="100vw"
+                className="-z-10 object-cover object-center"
+            />
             <Watermark />
             <div className="relative z-1 flex flex-col gap-2">
                 <FadeIn>

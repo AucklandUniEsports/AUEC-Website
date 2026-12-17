@@ -11,16 +11,6 @@ const switzer = Switzer({
     variable: "--font-switzer-local",
     src: [
         {
-            path: "../public/Switzer-Thin.woff2",
-            weight: "100",
-            style: "normal",
-        },
-        {
-            path: "../public/Switzer-Extralight.woff2",
-            weight: "200",
-            style: "normal",
-        },
-        {
             path: "../public/Switzer-Light.woff2",
             weight: "300",
             style: "normal",

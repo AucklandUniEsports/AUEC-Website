@@ -2,7 +2,7 @@ export type Feature = {
     title: string;
     text: string;
     button?: { title: string; link: string };
-    video: { src: string; start: number; end: number };
+    video: { src: string; start: number; end: number; poster: string };
 };
 
 export const features: Feature[] = [
@@ -13,6 +13,7 @@ export const features: Feature[] = [
             src: "/auec-promotional-reel-about-page.mp4",
             start: 0,
             end: 10,
+            poster: "/auec-reel-poster-1.webp",
         },
     },
     {
@@ -23,6 +24,7 @@ export const features: Feature[] = [
             src: "/auec-promotional-reel-about-page.mp4",
             start: 10,
             end: 20,
+            poster: "/auec-reel-poster-2.webp",
         },
     },
     {
@@ -33,6 +35,7 @@ export const features: Feature[] = [
             src: "/auec-promotional-reel-about-page.mp4",
             start: 20,
             end: 30,
+            poster: "/auec-reel-poster-3.webp",
         },
     },
 ];

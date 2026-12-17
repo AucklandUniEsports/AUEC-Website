@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ReactNode } from "react";
 import FadeIn from "./FadeIn";
 
@@ -16,9 +17,16 @@ export default function PageHero({
 }: PageHeroProps) {
     return (
         <section
-            className="relative flex aspect-4096/1379 w-full flex-col justify-end gap-4 bg-cover bg-center pt-30 px-16 pb-16 tracking-wider max-[950px]:aspect-auto max-[950px]:min-h-90 max-[950px]:px-8 max-[950px]:pt-32 max-[950px]:pb-10"
-            style={{ backgroundImage: `url(${backgroundImage})` }}
+            className="relative isolate flex aspect-4096/1379 w-full flex-col justify-end gap-4 pt-30 px-16 pb-16 tracking-wider max-[950px]:aspect-auto max-[950px]:min-h-90 max-[950px]:px-8 max-[950px]:pt-32 max-[950px]:pb-10"
         >
+            <Image
+                src={backgroundImage}
+                alt=""
+                fill
+                preload
+                sizes="100vw"
+                className="-z-10 object-cover object-center"
+            />
             <div className="flex flex-col gap-4">
                 <FadeIn>
                     <h1 className="origin-bottom scale-y-80 font-syne text-[clamp(24px,calc((100vw-64px)/9.6),48px)] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl leading-[0.95] font-bold tracking-normal text-white uppercase">

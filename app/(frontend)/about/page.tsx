@@ -37,6 +37,12 @@ export default function About() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+    // Hidden pages stay mounted; stop playback when leaving.
+    useEffect(() => {
+        const video = videoRef.current;
+        return () => video?.pause();
+    }, []);
+
     useEffect(() => {
         const handleFirstScroll = () => {
             videoRef.current?.play().catch(() => {});
@@ -87,7 +93,8 @@ export default function About() {
                             ref={videoRef}
                             className="block h-full w-full object-cover object-[center_60%]"
                             src="/auec-about-trailer.mp4"
-                            preload="auto"
+                            poster="/auec-about-trailer-poster.webp"
+                            preload="metadata"
                             muted
                             loop
                             playsInline
